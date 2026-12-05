@@ -1,10 +1,26 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{emil-contents}[2026/12/05 Midnight Express contents]
 \RequirePackage{tocloft}
-\setlength{\cftbeforechapskip}{3pt}
-\renewcommand{\cftchapfont}{\normalfont\small}
-\renewcommand{\cftchappagefont}{\normalfont\small}
-\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforetoctitleskip}{12pt}
+\setlength{\cftaftertoctitleskip}{15pt}
+\renewcommand{\cfttoctitlefont}{\normalfont\huge\itshape\color{EmilInk}\makebox[\linewidth]}
+\renewcommand{\cftaftertoctitle}{\par\nobreak\medskip\centerline{\RailOrnament}}
+
+\setlength{\cftbeforechapskip}{2pt}
+\renewcommand{\cftchapfont}{\normalfont\small\color{EmilInk}}
+\renewcommand{\cftchappagefont}{\normalfont\small\color{EmilInk}}
+\renewcommand{\cftchapleader}{\color{EmilGold!75}\cftdotfill{\cftdotsep}}
 \setlength{\cftchapnumwidth}{2.4em}
+\setlength{\cftbeforepartskip}{14pt}
 \renewcommand{\cftpartfont}{\color{EmilRed}\sffamily\bfseries\small}
+\renewcommand{\cftpartpagefont}{\color{EmilRed}\sffamily\bfseries\small}
+
+% Keep each pair of ten-chapter parts together on a contents page.
+\newcount\emil@tocParts
+\AddToHook{cmd/l@part/before}{%
+  \advance\emil@tocParts by 1\relax
+  \ifodd\emil@tocParts
+    \ifnum\emil@tocParts>1 \newpage\fi
+  \fi
+}
 \endinput

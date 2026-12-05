@@ -1,11 +1,48 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{emil-ornaments}[2026/12/05 Midnight Express ornaments]
 \RequirePackage{tikz}
-\newcommand{\RailOrnament}{\begin{tikzpicture}[x=1mm,y=1mm,baseline=-.5ex,draw=EmilGold,line width=.45pt]
-\draw (-25,0)--(-5,0) (5,0)--(25,0); \draw (-25,-1)--(-5,-1) (5,-1)--(25,-1);
-\foreach \x in {-23,-19,-15,-11,-7,7,11,15,19,23}{\draw (\x,-1.7)--(\x,.7);}
-\draw[fill=EmilRed,draw=EmilRed] (0,-2)--(3,-.5)--(0,1)--(-3,-.5)--cycle;
-\end{tikzpicture}}
+\newcommand{\RailOrnament}{%
+  \begin{tikzpicture}[x=1mm,y=1mm,baseline=-.5ex,line cap=round]
+    \foreach \side in {-1,1}{%
+      \begin{scope}[xscale=\side]
+        \draw[EmilGold,line width=.45pt] (4,.5) -- (24,.5) (4,-.5) -- (24,-.5);
+        \foreach \x in {6,10,14,18,22}{%
+          \draw[EmilGold,line width=.35pt] (\x,-1.1) -- (\x,1.1);
+        }
+        \fill[EmilGold] (26,0) circle (.34);
+      \end{scope}
+    }
+    \path[fill=EmilLamplight,draw=EmilRed,line width=.5pt]
+      (0,1.4) -- (2.6,0) -- (0,-1.4) -- (-2.6,0) -- cycle;
+    \fill[EmilRed] (0,0) circle (.32);
+  \end{tikzpicture}%
+}
+% The presentation clock is separate from the pencil sketch in the evidence.
+\newcommand{\emil@PartClock}{%
+  \begin{tikzpicture}[x=1mm,y=1mm,line cap=round]
+    \path[use as bounding box] (-27,-14) rectangle (27,14);
+    \ifEmilMono\else
+      \shade[inner color=EmilLamplight,outer color=white] (0,0) circle (14);
+    \fi
+    \foreach \side in {-1,1}{%
+      \begin{scope}[xscale=\side]
+        \draw[EmilGold,line width=.42pt] (9,.7) -- (24,.7) (9,-.7) -- (24,-.7);
+        \fill[EmilGold] (26,0) circle (.44);
+      \end{scope}
+    }
+    \filldraw[fill=EmilInk,draw=EmilGold,line width=.6pt] (0,0) circle (9.5);
+    \filldraw[fill=EmilPaper,draw=EmilGold,line width=.5pt] (0,0) circle (8.3);
+    \draw[EmilGold,line width=.3pt] (0,0) circle (7.5);
+    \foreach \angle in {0,30,...,330}{%
+      \draw[EmilInk,line width=.42pt] (\angle:6.4) -- (\angle:7.1);
+    }
+    \foreach \angle in {0,90,180,270}{%
+      \draw[EmilInk,line width=.8pt] (\angle:5.8) -- (\angle:7.1);
+    }
+    \draw[EmilInk,line width=.85pt] (288:.8) -- (108:5.3) (0,0) -- (91.5:4.2);
+    \filldraw[fill=EmilLamplight,draw=EmilInk,line width=.4pt] (0,0) circle (.59);
+  \end{tikzpicture}%
+}
 \newcommand{\ClockVignette}{\begin{tikzpicture}[x=1mm,y=1mm,draw=EmilInk,line width=.5pt]
 \draw (0,0) circle(8);\draw (0,0) circle(7.2);\foreach \a in {0,30,...,330}{\draw (\a:6.1)--(\a:7);}\draw[line width=.9pt] (0,0)--(95:4.5) (0,0)--(90:6);\fill (0,0) circle(.55);\draw (-12,-9)--(12,-9);\end{tikzpicture}}
 \newcommand{\EndMark}{\par\medskip\centerline{\RailOrnament}\medskip}

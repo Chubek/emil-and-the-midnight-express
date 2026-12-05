@@ -1,9 +1,17 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{emil-chapter}[2026/12/05 Midnight Express chapter]
 \RequirePackage{titlesec}
-\titleformat{\chapter}[display]{\centering\normalfont\color{EmilInk}}{\RailOrnament\\[7pt]\sffamily\small\bfseries\MakeUppercase{Chapter}\enspace\thechapter}{8pt}{\normalfont\Large\itshape}
+\titleformat{\chapter}[display]
+  {\centering\normalfont\color{EmilInk}}
+  {\RailOrnament\\[7pt]\color{EmilRed}\sffamily\small\bfseries CHAPTER\enspace\thechapter}
+  {8pt}
+  {\normalfont\Large\itshape}
 \titlespacing*{\chapter}{0pt}{4mm}{9mm}
-\titleformat{\part}[display]{\centering\color{EmilInk}\normalfont}{\sffamily\small\bfseries PART \thepart}{12pt}{\Huge\itshape}
+\titleformat{\part}[display]
+  {\centering\normalfont\color{EmilInk}}
+  {\emil@PartClock\\[12pt]\color{EmilRed}\sffamily\small\bfseries PART\enspace\thepart}
+  {12pt}
+  {\Huge\itshape}
 \newcommand{\EmilChapter}[1]{\chapter{#1}}
 \newcommand{\EmilPart}[1]{\part{#1}}
 \endinput

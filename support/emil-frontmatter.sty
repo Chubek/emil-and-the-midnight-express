@@ -1,6 +1,75 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{emil-frontmatter}[2026/12/05 Midnight Express frontmatter]
 \newcommand{\EmilCover}{\clearpage\thispagestyle{empty}\noindent\begin{tikzpicture}[remember picture,overlay]\node[inner sep=0pt] at (current page.center){\includegraphics[width=\paperwidth,height=\paperheight]{cover.jpg}};\end{tikzpicture}\null\clearpage}
-\newcommand{\EmilTitlePage}{\begin{titlepage}\centering\vspace*{17mm}\ClockVignette\par\vspace{12mm}{\Huge\color{EmilRed}\itshape Emil\par}\medskip{\Large\color{EmilInk} and the\par}\medskip{\huge\color{EmilInk}\bfseries Midnight Express\par}\vspace{8mm}\RailOrnament\par\vspace{10mm}{\large C. Bidpaa\par}\vfill{\small An unofficial adventure\par}\end{titlepage}}
+
+\newcommand{\emil@dedicationlantern}{%
+  \begin{tikzpicture}[x=1mm,y=1mm,line cap=round,line join=round]
+    \path[use as bounding box] (-18,-17) rectangle (18,17);
+    \ifEmilMono\else
+      \shade[inner color=EmilGold!42!EmilPaper,outer color=white]
+        (0,0) circle[radius=17];
+    \fi
+    \draw[EmilInk,line width=.55pt]
+      (0,8.5) circle[radius=1.4]
+      (-5,3.8) -- (-3,6.6) -- (3,6.6) -- (5,3.8);
+    \filldraw[fill=EmilPaper,draw=EmilInk,line width=.55pt]
+      (-4.2,3.8) -- (4.2,3.8) -- (3,-4.8) -- (-3,-4.8) -- cycle;
+    \fill[EmilGold]
+      (0,-3.3) .. controls (-2,-3) and (-1.6,-1.3) .. (0,1.3)
+      .. controls (.2,-.4) and (1.7,-1.2) .. (1.7,-2.1)
+      .. controls (1.7,-2.8) and (.9,-3.3) .. cycle;
+    \draw[EmilInk,line width=.65pt]
+      (-5.8,3.8) -- (5.8,3.8)
+      (-3.9,-4.8) -- (3.9,-4.8)
+      (-2.8,-6.2) -- (2.8,-6.2);
+  \end{tikzpicture}%
+}
+
+\newcommand{\EmilDedication}[2]{%
+  \clearpage
+  \begingroup
+    \thispagestyle{empty}\centering\color{EmilInk}%
+    \vspace*{\stretch{2}}
+    \emil@dedicationlantern\par
+    \vspace{3mm}
+    {\itshape\fontsize{15}{21}\selectfont #1\par}
+    \vspace{8mm}
+    {\small\color{EmilMuted}\addfontfeatures{Ligatures=TeXOff}#2\par}
+    \vspace*{\stretch{3}}
+    \clearpage
+  \endgroup
+}
+
+\newcommand{\EmilTitlePage}{%
+  \clearpage
+  \begingroup
+    \thispagestyle{empty}\centering\color{EmilInk}%
+    \noindent\begin{tikzpicture}[remember picture,overlay]
+      \draw[EmilGold!70,line width=.6pt]
+        ([xshift=12mm,yshift=-12mm]current page.north west)
+        rectangle ([xshift=-12mm,yshift=12mm]current page.south east);
+      \draw[EmilGold!45,line width=.32pt]
+        ([xshift=14mm,yshift=-14mm]current page.north west)
+        rectangle ([xshift=-14mm,yshift=14mm]current page.south east);
+    \end{tikzpicture}\par
+    \vspace{18mm}
+    \ClockVignette\par
+    \vspace{12mm}
+    {\color{EmilRed}\itshape\fontsize{46}{48}\selectfont Emil\par}
+    \vspace{3mm}
+    {\large\itshape and the\par}
+    \vspace{4mm}
+    {\bfseries\fontsize{27}{31}\selectfont Midnight Express\par}
+    \vspace{11mm}
+    \RailOrnament\par
+    \vspace{11mm}
+    {\large\sffamily C. Bidpaa\par}
+    \vfill
+    {\small\itshape\color{EmilMuted}An unofficial adventure\par}
+    \vspace*{5mm}
+    \clearpage
+  \endgroup
+}
+
 \newcommand{\EmilNotice}{\thispagestyle{empty}\vspace*{\fill}{\small An independent, unfinished manuscript. Emil and the original characters were created by Erich Kästner. New narrative and cover prepared for this project. Publication, distribution and translation rights must be cleared in relevant jurisdictions. No affiliation or endorsement is implied.\par\medskip\ifEmilDraft Development edition: chapter openings only.\fi}\clearpage}
 \endinput
