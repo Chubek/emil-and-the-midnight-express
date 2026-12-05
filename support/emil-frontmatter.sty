@@ -71,5 +71,14 @@
   \endgroup
 }
 
-\newcommand{\EmilNotice}{\thispagestyle{empty}\vspace*{\fill}{\small An independent, unfinished manuscript. Emil and the original characters were created by Erich Kästner. New narrative and cover prepared for this project. Publication, distribution and translation rights must be cleared in relevant jurisdictions. No affiliation or endorsement is implied.\par\medskip\ifEmilDraft Development edition: chapter openings only.\fi}\clearpage}
+\newcommand{\EmilNotice}{%
+  \thispagestyle{empty}%
+  \vspace*{\fill}%
+  {\small\centering\color{EmilInk}%
+    Licensed under LPPL; the source code is available at\\
+    \href{https://github.com/Chubek/emil-and-the-midnight-express}{%
+      \textcolor{EmilRed}{\underline{Github.com/Chubek/emil-and-the-midnight-express}}}\par
+  }%
+  \clearpage
+}
 \endinput
