@@ -1,0 +1,6 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{emil-railway}[2026/12/05 Midnight Express railway]
+\RequirePackage{booktabs}
+\newenvironment{Timetable}{\par\smallskip\centering\small\begin{tabular}{@{}lrr@{}}\toprule Place&Arr.&Dep.\\\midrule}{\\\bottomrule\end{tabular}\par\smallskip}
+\newcommand{\TrainTicket}[3]{\begin{center}\fcolorbox{EmilInk}{EmilPaper}{\begin{minipage}{.78\linewidth}\centering\sffamily\footnotesize THIRD CLASS\par\medskip\bfseries #1 -- #2\par\normalfont\small #3\end{minipage}}\end{center}}
+\endinput

@@ -1,0 +1,40 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{emil-and-the-midnight-express}[2026/12/05 Illustrated mystery book]
+\newif\ifEmilDraft\EmilDrafttrue
+\newif\ifEmilMono\EmilMonofalse
+\newif\ifEmilCoverEnabled\EmilCoverEnabledtrue
+\DeclareOption{editor}{\EmilDrafttrue}
+\DeclareOption{reader}{\EmilDraftfalse}
+\DeclareOption{monochrome}{\EmilMonotrue}
+\DeclareOption{nocover}{\EmilCoverEnabledfalse}
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{book}}
+\ProcessOptions\relax
+\LoadClass[11pt,twoside,openany]{book}
+\RequirePackage{iftex}
+\ifLuaTeX\else\ClassError{emil-and-the-midnight-express}{Use LuaLaTeX}{Run make or latexmk -lualatex.}\fi
+\makeatletter
+\def\input@path{{support/}}
+\makeatother
+\RequirePackage{emil-palette}
+\RequirePackage{emil-typography}
+\RequirePackage{emil-layout}
+\RequirePackage{emil-ornaments}
+\RequirePackage{emil-chapter}
+\RequirePackage{emil-headers}
+\RequirePackage{emil-dropcaps}
+\RequirePackage{emil-scenes}
+\RequirePackage{emil-correspondence}
+\RequirePackage{emil-telegram}
+\RequirePackage{emil-evidence}
+\RequirePackage{emil-railway}
+\RequirePackage{emil-notebook}
+\RequirePackage{emil-illustrations}
+\RequirePackage{emil-dialogue}
+\RequirePackage{emil-epigraphs}
+\RequirePackage{emil-contents}
+\RequirePackage{emil-frontmatter}
+\RequirePackage{emil-draft}
+\RequirePackage{emil-names}
+\RequirePackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Emil and the Midnight Express},pdfauthor={C. Bidpaa},pdfsubject={Unofficial unfinished adventure manuscript}}
+\endinput

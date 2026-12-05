@@ -1,0 +1,5 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{emil-draft}[2026/12/05 Midnight Express draft]
+\newcommand{\ChapterPlan}[1]{\ifEmilDraft\par\medskip\begin{tcolorbox}[colback=white,colframe=EmilMuted,boxrule=.35pt,arc=0pt,fontupper=\footnotesize\sffamily,title={MANUSCRIPT CONTINUATION},colbacktitle=EmilMuted,coltitle=white]#1\end{tcolorbox}\fi}
+\newcommand{\DraftNote}[1]{\ifEmilDraft\par\smallskip{\footnotesize\sffamily\color{EmilRed}#1}\par\fi}
+\endinput

@@ -1,0 +1,6 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{emil-notebook}[2026/12/05 Midnight Express notebook]
+\RequirePackage{enumitem}
+\newenvironment{DetectiveNotes}[1]{\begin{Evidence}{#1}\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=1pt,topsep=2pt]}{\end{enumerate}\end{Evidence}}
+\newcommand{\NotebookLine}[2]{\par\noindent\textbf{#1:} #2\par}
+\endinput

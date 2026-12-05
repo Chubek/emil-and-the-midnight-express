@@ -1,0 +1,17 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{emil-typography}[2026/12/05 Midnight Express typography]
+\RequirePackage{fontspec}
+\RequirePackage[english]{babel}
+\IfFontExistsTF{TeX Gyre Pagella}{\setmainfont{TeX Gyre Pagella}}{\setmainfont{Latin Modern Roman}}
+\IfFontExistsTF{TeX Gyre Heros}{\setsansfont{TeX Gyre Heros}}{\setsansfont{Latin Modern Sans}}
+\setmonofont{Latin Modern Mono}
+\RequirePackage{microtype}
+\RequirePackage{csquotes}
+\linespread{1.10}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\emergencystretch=1.5em
+\newcommand{\Emphasis}[1]{\emph{#1}}
+\newcommand{\SignText}[1]{\textsc{#1}}
+\endinput

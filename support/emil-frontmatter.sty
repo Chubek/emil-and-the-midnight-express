@@ -1,0 +1,6 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{emil-frontmatter}[2026/12/05 Midnight Express frontmatter]
+\newcommand{\EmilCover}{\clearpage\thispagestyle{empty}\noindent\begin{tikzpicture}[remember picture,overlay]\node[inner sep=0pt] at (current page.center){\includegraphics[width=\paperwidth,height=\paperheight]{cover.jpg}};\end{tikzpicture}\null\clearpage}
+\newcommand{\EmilTitlePage}{\begin{titlepage}\centering\vspace*{17mm}\ClockVignette\par\vspace{12mm}{\Huge\color{EmilRed}\itshape Emil\par}\medskip{\Large\color{EmilInk} and the\par}\medskip{\huge\color{EmilInk}\bfseries Midnight Express\par}\vspace{8mm}\RailOrnament\par\vspace{10mm}{\large C. Bidpaa\par}\vfill{\small An unofficial adventure\par}\end{titlepage}}
+\newcommand{\EmilNotice}{\thispagestyle{empty}\vspace*{\fill}{\small An independent, unfinished manuscript. Emil and the original characters were created by Erich Kästner. New narrative and cover prepared for this project. Publication, distribution and translation rights must be cleared in relevant jurisdictions. No affiliation or endorsement is implied.\par\medskip\ifEmilDraft Development edition: chapter openings only.\fi}\clearpage}
+\endinput
